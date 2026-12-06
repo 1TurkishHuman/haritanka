@@ -1,0 +1,75 @@
+name: harita-pusulasi
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: no
+    environment:
+      POSTGRES_DB: "${POSTGRES_DB:-harita}"
+      POSTGRES_USER: "${POSTGRES_USER:-harita}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-harita_local_dev}"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    networks:
+      - harita_network
+
+  backend:
+    build:
+      context: ./backend
+    restart: no
+    environment:
+      ENVIRONMENT: "${ENVIRONMENT:-production}"
+      DEBUG: "${DEBUG:-false}"
+      DATABASE_URL: "postgresql+psycopg://${POSTGRES_USER:-harita}:${POSTGRES_PASSWORD:-harita_local_dev}@db:5432/${POSTGRES_DB:-harita}"
+      DB_POOL_SIZE: "${DB_POOL_SIZE:-10}"
+      DB_MAX_OVERFLOW: "${DB_MAX_OVERFLOW:-20}"
+      DB_WAIT_ATTEMPTS: "${DB_WAIT_ATTEMPTS:-30}"
+      DB_WAIT_DELAY_SECONDS: "${DB_WAIT_DELAY_SECONDS:-1}"
+      SEED_DATA: "${SEED_DATA:-true}"
+      CORS_ORIGINS: "${CORS_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080,http://localhost:5173}"
+      ALLOWED_HOSTS: "${ALLOWED_HOSTS:-*}"
+      LLM_ENABLED: "${LLM_ENABLED:-false}"
+      LLM_BASE_URL: "${LLM_BASE_URL:-https://api.openai.com/v1}"
+      LLM_MODEL: "${LLM_MODEL:-gpt-4o-mini}"
+      LLM_API_KEY: "${LLM_API_KEY:-}"
+      LLM_AUTH_HEADER: "${LLM_AUTH_HEADER:-Authorization}"
+      LLM_AUTH_SCHEME: "${LLM_AUTH_SCHEME:-Bearer}"
+      LLM_TIMEOUT_SECONDS: "${LLM_TIMEOUT_SECONDS:-25}"
+      LLM_TEMPERATURE: "${LLM_TEMPERATURE:-0.25}"
+      LLM_MAX_TOKENS: "${LLM_MAX_TOKENS:-420}"
+      AI_RATE_LIMIT_PER_MINUTE: "${AI_RATE_LIMIT_PER_MINUTE:-30}"
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - harita_network
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: /api/v1
+    restart: no
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - harita_network
+
+volumes:
+  postgres_data:
+    name: harita_pusulasi_postgres_data
+
+networks:
+  harita_network:
+    driver: bridge

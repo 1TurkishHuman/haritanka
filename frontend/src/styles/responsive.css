@@ -1,0 +1,551 @@
+/* ==========================================================================
+   Duyarlı yerleşim
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  .game-layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+
+  .badge-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .concept-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .atlas-detail__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1080px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .hero__visual {
+    width: min(720px, 100%);
+    margin: 0 auto;
+  }
+
+  .hero__stats {
+    max-width: 620px;
+  }
+
+  .game-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .game-sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .game-sidebar > #pusula-ai {
+    grid-row: span 2;
+  }
+
+  .atlas-layout {
+    grid-template-columns: 250px minmax(0, 1fr);
+  }
+
+  .dashboard-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dashboard-hero__level {
+    align-self: stretch;
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .adaptation-card {
+    flex-wrap: wrap;
+  }
+
+  .adaptation-card > .button {
+    margin-left: 74px;
+  }
+
+  .atlas-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .atlas-controls__summary {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 860px) {
+  :root {
+    --header-height: 66px;
+  }
+
+  body {
+    padding-bottom: 66px;
+  }
+
+  .page,
+  .site-header__inner,
+  .site-footer__inner {
+    width: calc(100% - 32px);
+  }
+
+  .primary-nav {
+    display: none;
+  }
+
+  .site-header__account {
+    margin-left: auto;
+  }
+
+  .mobile-nav {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    z-index: 90;
+    display: flex;
+    justify-content: space-around;
+    padding: 5px;
+    border: 1px solid var(--color-line);
+    border-radius: 17px;
+    background: rgba(255, 250, 240, 0.94);
+    box-shadow: 0 8px 30px rgba(23, 50, 77, 0.16);
+    backdrop-filter: blur(14px);
+  }
+
+  .mobile-nav__link {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    padding: 5px 3px;
+    border-radius: 11px;
+    color: var(--color-muted);
+    font-size: 0.58rem;
+    font-weight: 800;
+  }
+
+  .mobile-nav__link > span:first-child {
+    font-size: 1.02rem;
+  }
+
+  .mobile-nav__link.is-active {
+    background: var(--color-teal-soft);
+    color: var(--color-teal-dark);
+  }
+
+  .site-footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .site-footer__note {
+    text-align: left;
+  }
+
+  .hero {
+    min-height: 0;
+  }
+
+  .floating-card--hint {
+    left: 0;
+  }
+
+  .floating-card--xp {
+    right: 0;
+  }
+
+  .floating-card--streak {
+    right: 2%;
+  }
+
+  .steps-grid,
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mode-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trust-band {
+    grid-template-columns: 1fr;
+  }
+
+  .trust-band__diagram {
+    display: none;
+  }
+
+  .cta-band {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .game-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .session-stats {
+    width: 100%;
+  }
+
+  .session-stat {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .game-sidebar {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .atlas-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .atlas-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .province-list {
+    max-height: 280px;
+  }
+
+  .atlas-detail__header {
+    flex-wrap: wrap;
+  }
+
+  .atlas-detail__facts {
+    width: 100%;
+    justify-content: flex-start;
+    padding-left: 68px;
+  }
+
+  .concept-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .badge-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .page {
+    width: calc(100% - 24px);
+    padding-top: 20px;
+    padding-bottom: 54px;
+  }
+
+  .site-header__inner {
+    width: calc(100% - 24px);
+    gap: 10px;
+  }
+
+  .brand__tagline {
+    display: none;
+  }
+
+  .brand__mark {
+    width: 37px;
+    height: 37px;
+  }
+
+  .brand__name {
+    font-size: 0.98rem;
+  }
+
+  .profile-chip__text {
+    display: none;
+  }
+
+  .profile-chip {
+    padding: 5px;
+  }
+
+  .profile-chip__chevron {
+    display: none;
+  }
+
+  .profile-menu__panel {
+    width: 210px;
+  }
+
+  .hero__copy h1 {
+    font-size: clamp(2rem, 10vw, 2.9rem);
+  }
+
+  .hero__actions .button {
+    flex: 1;
+  }
+
+  .hero__stats > div {
+    min-width: 0;
+    flex: 1;
+    padding-right: 12px;
+    margin-right: 12px;
+  }
+
+  .hero__stats dt {
+    font-size: 1.35rem;
+  }
+
+  .hero__stats dd {
+    font-size: 0.58rem;
+  }
+
+  .floating-card {
+    padding: 6px 9px;
+  }
+
+  .floating-card span {
+    font-size: 0.9rem !important;
+  }
+
+  .floating-card strong {
+    font-size: 0.66rem;
+  }
+
+  .floating-card small {
+    font-size: 0.55rem;
+  }
+
+  .hero-map-card {
+    transform: none;
+    border-radius: var(--radius-md);
+  }
+
+  .hero-map-card__caption {
+    font-size: 0.66rem;
+  }
+
+  .game-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .segmented {
+    display: flex;
+  }
+
+  .segmented__button {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .select-field {
+    justify-content: space-between;
+  }
+
+  .input--compact {
+    flex: 1;
+  }
+
+  .prompt-card {
+    padding: 18px 17px;
+  }
+
+  .feedback-facts__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .atlas-header__actions {
+    width: 100%;
+  }
+
+  .atlas-header__actions .button {
+    flex: 1;
+  }
+
+  .atlas-detail {
+    padding: 15px;
+  }
+
+  .atlas-detail__plate {
+    width: 44px;
+    height: 44px;
+    font-size: 1.02rem;
+  }
+
+  .atlas-detail__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .atlas-detail__facts {
+    padding-left: 0;
+  }
+
+  .atlas-detail__actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .atlas-detail__actions .button {
+    width: 100%;
+  }
+
+  .concept-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .onboarding {
+    grid-template-columns: 1fr;
+    max-height: calc(100vh - 24px);
+  }
+
+  .onboarding__intro {
+    padding: 26px 22px;
+  }
+
+  .onboarding__logo {
+    width: 43px;
+    height: 43px;
+    margin-bottom: 14px;
+  }
+
+  .onboarding__form {
+    padding: 22px;
+  }
+
+  .grade-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 13px;
+  }
+
+  .stat-card strong {
+    font-size: 1.45rem;
+  }
+
+  .stat-card div {
+    flex-wrap: wrap;
+  }
+
+  .adaptation-card {
+    padding: 18px;
+  }
+
+  .adaptation-card__mark {
+    display: none;
+  }
+
+  .adaptation-card > .button {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .badge-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .attempt-table__head {
+    display: none;
+  }
+
+  .attempt-row {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+    gap: 6px;
+    padding: 9px 10px;
+  }
+
+  .attempt-row > span:nth-child(3) {
+    display: none;
+  }
+
+  .attempt-row > span:last-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .dashboard-hero {
+    padding: 20px;
+  }
+
+  .dashboard-hero__identity {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .dashboard-hero__avatar {
+    width: 55px;
+    height: 55px;
+    font-size: 1.55rem;
+  }
+
+  .dashboard-hero__level {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .province-performance-list li {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .province-performance-list small {
+    display: none;
+  }
+
+  .session-stat {
+    border-right: 0;
+    padding: 3px 6px;
+  }
+
+  .session-stat strong {
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+  }
+
+  .hero__actions .button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
