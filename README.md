@@ -1,13 +1,7 @@
-# Haritanka
+# HARİTANKA
 
 **Yapay zekâ destekli Türkiye haritası öğrenme oyunu**
 
-![React](https://img.shields.io/badge/React-TypeScript-087EA4?logo=react&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?logo=postgresql&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
-![Durum](https://img.shields.io/badge/Durum-Geliştirme%20aşamasında-orange)
 
 ## Proje hakkında
 
