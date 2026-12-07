@@ -25,21 +25,6 @@ Oyun cevapları dil modeliyle değil, backend'de il kimlikleri üzerinden determ
 
 ## Teknik mimari
 
-```mermaid
-flowchart TD
-    U[Oyuncu] <--> F[React ve TypeScript]
-    F <--> B[FastAPI]
-    B <--> G[Oyun motoru ve adaptasyon]
-    G <--> D[(PostgreSQL + pgvector)]
-    B <--> R[Bilgi getirme / RAG]
-    R <--> D
-    R -. Planlanan .-> E[Multilingual E5 Small]
-    R -. Planlanan .-> L[Bulut LLM - DeepSeek Flash (aday)]
-    G -. Planlanan .-> K[Knowledge Tracing ve öğrenme ajanı]
-```
-
-Kesikli bağlantılar hedeflenen AI bileşenlerini göstermektedir; henüz tamamlanmış entegrasyonlar değildir.
-
 | Katman | Teknoloji | Amaç |
 | --- | --- | --- |
 | Frontend | React, TypeScript, Vite, CSS, SVG | Etkileşimli harita ve oyun arayüzü |
