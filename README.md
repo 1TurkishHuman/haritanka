@@ -34,7 +34,7 @@ flowchart TD
     B <--> R[Bilgi getirme / RAG]
     R <--> D
     R -. Planlanan .-> E[Multilingual E5 Small]
-    R -. Planlanan .-> L[Bulut LLM - DeepSeek Flash adayı]
+    R -. Planlanan .-> L[Bulut LLM - DeepSeek Flash (aday)]
     G -. Planlanan .-> K[Knowledge Tracing ve öğrenme ajanı]
 ```
 
@@ -155,18 +155,6 @@ haritanka/
         └── pages/
 ```
 
-## Geliştirme yol haritası
-
-- [x] Temel harita ve oyun mekanikleri
-- [x] PostgreSQL ve pgvector altyapısı
-- [x] Bilgi düzeyi seçimi ve performans takibi
-- [x] Kural tabanlı uyarlanabilir görev seçimi
-- [ ] E5 embedding entegrasyonu ve bilgi kartlarının yeniden vektörleştirilmesi
-- [ ] RAG kaynak uyumu ve doğruluk testleri
-- [ ] Kişiselleştirilmiş, kademeli AI ipuçları ve bulut LLM entegrasyonu
-- [ ] Knowledge Tracing ve öğrenme ajanı
-- [ ] Oyun ekranı ve kullanıcı deneyimi iyileştirmeleri
-- [ ] Kullanıcı, güvenlik ve performans testleri
 
 ## Test ve doğrulama
 
