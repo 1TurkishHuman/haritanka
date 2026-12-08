@@ -39,7 +39,7 @@ export function DashboardPage() {
     if (profileLoading) return;
     if (!learner) {
       openOnboarding();
-      navigate('/', { replace: true });
+      navigate('/atlas', { replace: true });
     }
   }, [learner, profileLoading, openOnboarding, navigate]);
 

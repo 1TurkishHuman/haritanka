@@ -33,7 +33,7 @@ def _enforce_rate_limit(key: str) -> None:
             raise HTTPException(
                 status_code=status.HTTP_429_TOO_MANY_REQUESTS,
                 detail=(
-                    "Pusula AI'ya çok hızlı soru sordun. Bir dakika içinde yeniden "
+                    "Rehber Anka'ya çok hızlı soru sordun. Bir dakika içinde yeniden "
                     "deneyebilirsin."
                 ),
             )

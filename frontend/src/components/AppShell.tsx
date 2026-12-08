@@ -4,9 +4,8 @@ import { Brand } from './Logo';
 import { knowledgeLevelLabel } from '../utils/format';
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Keşif', icon: '🏠', end: true },
-  { to: '/oyun', label: 'Oyna', icon: '🧭', end: false },
   { to: '/atlas', label: 'Atlas', icon: '🗺️', end: false },
+  { to: '/oyun', label: 'Oyun', icon: '🧭', end: false },
   { to: '/ilerleme', label: 'İlerleme', icon: '📈', end: false },
 ];
 
@@ -20,7 +19,7 @@ export function AppShell() {
     );
     if (!confirmed) return;
     logout();
-    navigate('/');
+    navigate('/atlas');
   }
 
   return (
@@ -31,9 +30,9 @@ export function AppShell() {
 
       <header className="site-header">
         <div className="site-header__inner">
-          <NavLink to="/" className="site-header__brand">
+          <NavLink to="/atlas" className="site-header__brand">
             <Brand />
-            <span className="sr-only">Ana sayfa</span>
+            <span className="sr-only">Atlas</span>
           </NavLink>
 
           <nav className="primary-nav" aria-label="Ana menü">

@@ -98,8 +98,8 @@ export function GamePage() {
   const [feedback, setFeedback] = useState<AnswerResult | null>(null);
   const [feedbackTaskId, setFeedbackTaskId] = useState<string | null>(null);
 
-  const [layer, setLayer] = useState<MapLayer>('region');
-  const [showLabels, setShowLabels] = useState(true);
+  const layer: MapLayer = 'region';
+  const [showLabels, setShowLabels] = useState(false);
 
   const startedAtRef = useRef<Record<string, number>>({});
   const toastTimer = useRef<number | null>(null);
@@ -131,7 +131,7 @@ export function GamePage() {
     if (profileLoading) return;
     if (!learner) {
       openOnboarding();
-      navigate('/', { replace: true });
+      navigate('/atlas', { replace: true });
     }
   }, [learner, profileLoading, openOnboarding, navigate]);
 
@@ -517,7 +517,7 @@ export function GamePage() {
     return (
       <div className="page game-page">
         <div className="game-boot">
-          <LoadingBlock label="Harita, görevler ve Pusula AI hazırlanıyor…" />
+          <LoadingBlock label="Harita, görevler ve Rehber Anka hazırlanıyor…" />
           <div className="game-boot__map" aria-hidden="true">
             <span />
             <span />
@@ -686,26 +686,12 @@ export function GamePage() {
             ) : (
               <>
                 <p className="prompt-card__label">
-                  <span aria-hidden="true">🔎</span> İpucunu oku, doğru ili haritada işaretle
+                  <span aria-hidden="true">🔎</span> Doğru ili haritada işaretle
                 </p>
                 <h2>{displayTask?.prompt ?? 'Yeni görev hazırlanıyor…'}</h2>
               </>
             )}
 
-            {displayTask?.clue_chips.length ? (
-              <div className="clue-chips" aria-label="Görev ipucu etiketleri">
-                {displayTask.clue_chips.map((clue) => (
-                  <span key={clue} className="chip chip--soft">
-                    {clue}
-                  </span>
-                ))}
-              </div>
-            ) : null}
-            {displayTask?.adaptation_note ? (
-              <p className="prompt-card__adaptation">
-                <span aria-hidden="true">✨</span> {displayTask.adaptation_note}
-              </p>
-            ) : null}
             {contentLoading ? (
               <div className="prompt-card__loading">
                 <span className="spinner" aria-hidden="true" /> Yeni görev hazırlanıyor…
@@ -727,8 +713,9 @@ export function GamePage() {
             <TurkeyMap
               layer={layer}
               showLabels={showLabels}
-              onLayerChange={setLayer}
               onLabelsChange={setShowLabels}
+              hideBaseLabels
+              showRegionAndSeaLabels
               onProvinceClick={handleProvinceClick}
               onProvinceDrop={handleProvinceDrop}
               statusByPlate={statusByPlate}
@@ -762,8 +749,8 @@ export function GamePage() {
                 <strong>İpucu</strong>
                 <p>
                   {mode === 'city_finder'
-                    ? 'Hedef ilin adı gizli. Önce bölgeyi, sonra komşu sınırları, en son kıyı ve yükseltiyi karşılaştır. Takıldığında Pusula AI’dan yön ipucu iste.'
-                    : 'Kartı haritaya sürükleyebilir veya önce karta dokunup sonra sınırı seçebilirsin. Yanlış sınırda yön ve mesafe geri bildirimi gelir.'}
+                    ? 'İstenilen ili bulmakta zorlandıysan rehberinden yardım alabilirsin. '
+                    : 'Kartı haritaya sürükleyebilir veya önce karta dokunup sonra sınırı seçebilirsin. '}
                 </p>
               </div>
             </div>
@@ -844,28 +831,6 @@ export function GamePage() {
               onHintUsed={handleHintUsed}
             />
           </div>
-
-          <section className="side-card side-card--tips" aria-labelledby="oyun-ipuclari">
-            <p className="eyebrow">Harita okuma</p>
-            <h2 id="oyun-ipuclari">Küçük pusula notları</h2>
-            <ul className="tip-list">
-              <li>
-                <span aria-hidden="true">🧭</span> Kuzey yukarıdadır; “kuzeydoğu” hem kuzey hem
-                doğu demektir.
-              </li>
-              <li>
-                <span aria-hidden="true">🌊</span> Kıyı illeri denize bakan sınırlarıyla ayırt
-                edilir.
-              </li>
-              <li>
-                <span aria-hidden="true">⛰️</span> Fiziki katmanda koyu renkler yüksek alanları
-                gösterir.
-              </li>
-              <li>
-                <span aria-hidden="true">🔍</span> Küçük illerin adları yakınlaştırınca görünür.
-              </li>
-            </ul>
-          </section>
         </aside>
       </div>
 

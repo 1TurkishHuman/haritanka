@@ -408,7 +408,7 @@ def puzzle_round(
         round_token=str(uuid.uuid4()),
         tasks=[_task_out(task) for task in tasks],
         session=session_summary(session, learner),
-        message="İl kartlarını haritadaki doğru sınırlara yerleştir. Takıldığında Pusula AI'dan ipucu isteyebilirsin.",
+        message="İl kartlarını haritadaki doğru sınırlara yerleştir. Takıldığında Rehber Anka'dan ipucu isteyebilirsin.",
     )
 
 

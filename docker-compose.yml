@@ -44,6 +44,8 @@ services:
       LLM_TEMPERATURE: "${LLM_TEMPERATURE:-0.25}"
       LLM_MAX_TOKENS: "${LLM_MAX_TOKENS:-420}"
       AI_RATE_LIMIT_PER_MINUTE: "${AI_RATE_LIMIT_PER_MINUTE:-30}"
+    volumes:
+      - model_cache:/app/model_cache
     ports:
       - "${BACKEND_PORT:-8000}:8000"
     depends_on:
@@ -69,6 +71,7 @@ services:
 volumes:
   postgres_data:
     name: harita_pusulasi_postgres_data
+  model_cache:
 
 networks:
   harita_network:

@@ -134,74 +134,28 @@ def _region_phrase(target: Province, difficulty: int) -> str:
     return f"{REGION_LABELS[target.region]} Bölgesi'nde bir il arıyorsun."
 
 
-def build_city_finder_prompt(target: Province, category: str, difficulty: int) -> str:
-    """İpucu istemini hedef ilin adını sızdırmadan üretir."""
-    region = _region_phrase(target, difficulty)
-    relation = relation_sentence(target, difficulty)
-    coast = _coast_phrase(target)
-
-    if category == "yon_bolge_komsular":
-        core = (
-            f"{region} {relation} {coast} "
-            "Pusula yönlerini kullanarak haritada doğru noktayı işaretle."
-        )
-        if difficulty == 3:
-            core += f" Ek ipucu: {target.riddle_economy}"
-    elif category == "turizm_ve_ekonomi":
-        core = (
-            f"{region} Ekonomi ve kültür ipucu: {target.riddle_economy} "
-            f"Doğal ve tarihî ipucu: {target.riddle_tourism} "
-        )
-        if difficulty >= 2:
-            core += f"{relation} {coast} "
-        core += "Bu ipuçlarını haritadaki konumla eşleştir."
-    elif category == "harita_kavramlari":
-        core = (
-            f"{region} Yükselti katmanında aranan il {elevation_band(target.elevation_m)} "
-            f"rengine yakın. {coast} {relation} "
-            "Ölçek ve katman bilgisini kullanarak haritada il sınırlarını karşılaştır."
-        )
-        if difficulty >= 2:
-            core += f" {target.riddle_tourism}"
-    else:  # pragma: no cover - şemada kategori kısıtlı
-        core = f"{region} {relation} {coast}"
-
-    prompt = " ".join(core.split())
-    if _target_leaked(prompt, target):
-        prompt = f"{_generic_safe_prompt()} {relation} {coast}"
-    if _target_leaked(prompt, target):
-        prompt = _generic_safe_prompt()
-    return prompt
+def build_city_finder_prompt(
+    target: Province,
+    category: str,
+    difficulty: int
+) -> str:
+    return f"{target.name} ilini bul!"
 
 
-def build_drag_drop_prompt(target: Province, difficulty: int) -> str:
-    if difficulty == 1:
-        return (
-            f"“{target.name}” kartını, {REGION_LABELS[target.region]} Bölgesi'ndeki "
-            "doğru il sınırına sürükle. Yakınlaştırarak komşu sınırları inceleyebilirsin."
-        )
-    if difficulty == 2:
-        return (
-            f"“{target.name}” kartını, komşu illerin yönlerini kullanarak haritadaki "
-            "doğru konuma yerleştir."
-        )
-    return (
-        f"“{target.name}” kartını dilsiz haritada doğru konuma yerleştir. "
-        "Kıyı şeridi, yükselti ve komşu sınırlar sana rehberlik etsin."
-    )
+def build_drag_drop_prompt(
+    target: Province,
+    difficulty: int
+) -> str:
+    return f"{target.name} kartını doğru konuma yerleştir!"
 
 
-def build_clue_chips(target: Province, category: str, difficulty: int, mode: str) -> list[str]:
-    chips = [CATEGORY_LABELS.get(category, category), DIFFICULTY_LABELS.get(difficulty, str(difficulty))]
-    if difficulty <= 2:
-        chips.append(REGION_LABELS[target.region])
-    if mode == "city_finder":
-        chips.append("Pusula ipucu")
-    else:
-        chips.append("Sürükle-bırak")
-    if target.sea:
-        chips.append("Kıyı ili")
-    return chips
+def build_clue_chips(
+    target: Province,
+    category: str,
+    difficulty: int,
+    mode: str
+) -> list[str]:
+    return []
 
 
 def classify_accuracy(accuracy: float) -> str:

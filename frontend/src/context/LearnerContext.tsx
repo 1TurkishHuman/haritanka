@@ -164,20 +164,23 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  const openOnboarding = useCallback(() => setOnboardingOpen(true), []);
+  const closeOnboarding = useCallback(() => setOnboardingOpen(false), []);
+
   const value = useMemo<LearnerContextValue>(
     () => ({
       learner,
       loading,
       syncError,
       onboardingOpen,
-      openOnboarding: () => setOnboardingOpen(true),
-      closeOnboarding: () => setOnboardingOpen(false),
+      openOnboarding,
+      closeOnboarding,
       login,
       logout,
       refresh,
       applySession,
     }),
-    [learner, loading, syncError, onboardingOpen, login, logout, refresh, applySession],
+    [learner, loading, syncError, onboardingOpen, openOnboarding, closeOnboarding, login, logout, refresh, applySession],
   );
 
   return <LearnerContext.Provider value={value}>{children}</LearnerContext.Provider>;

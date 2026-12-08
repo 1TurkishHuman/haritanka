@@ -1,39 +1,39 @@
 /* ==========================================================================
-   Harita Pusulası — tasarım sistemi
+   Haritanka — tasarım sistemi
    ========================================================================== */
 
 :root {
-  --font-body: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --font-body: Inter, Nunito, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Montserrat Alternates", Nunito, "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
 
-  --color-cream: #f6f1e6;
-  --color-cream-deep: #efe6d2;
-  --color-paper: #fffaf0;
-  --color-paper-strong: #fffdf7;
-  --color-navy: #17324d;
-  --color-navy-soft: #2d4f6c;
-  --color-muted: #576c7e;
-  --color-teal: #2a9d8f;
-  --color-teal-dark: #1b7a70;
-  --color-teal-soft: #e2f3ef;
-  --color-orange: #e98a47;
-  --color-orange-dark: #c96f31;
-  --color-orange-soft: #fcecdf;
+  --color-cream: #F6F3EA;
+  --color-cream-deep: #ECE4D3;
+  --color-paper: #FFFDF7;
+  --color-paper-strong: #FFFFFF;
+  --color-navy: #263E25;
+  --color-navy-soft: #46583C;
+  --color-muted: #59634E;
+  --color-teal: #258C8D;
+  --color-teal-dark: #17686A;
+  --color-teal-soft: #E3F1ED;
+  --color-orange: #C29150;
+  --color-orange-dark: #78451F;
+  --color-orange-soft: #F3E6D2;
   --color-coral: #d76b5f;
   --color-coral-dark: #a63f34;
   --color-coral-soft: #fae7e4;
-  --color-blue: #4f7dd9;
-  --color-blue-soft: #e9effb;
-  --color-gold: #c59a32;
-  --color-green: #3f9b6a;
-  --color-green-soft: #e4f2e9;
-  --color-line: rgba(23, 50, 77, 0.12);
-  --color-line-strong: rgba(23, 50, 77, 0.22);
+  --color-blue: #258C8D;
+  --color-blue-soft: #E3F1ED;
+  --color-gold: #A57A32;
+  --color-green: #617A25;
+  --color-green-soft: #EAF0D8;
+  --color-line: rgba(38, 62, 37, 0.12);
+  --color-line-strong: rgba(38, 62, 37, 0.22);
 
-  --shadow-xs: 0 1px 2px rgba(23, 50, 77, 0.06);
-  --shadow-sm: 0 4px 14px rgba(23, 50, 77, 0.07);
-  --shadow-md: 0 16px 40px rgba(23, 50, 77, 0.1);
-  --shadow-lg: 0 30px 70px rgba(23, 50, 77, 0.14);
+  --shadow-xs: 0 1px 2px rgba(38, 62, 37, 0.06);
+  --shadow-sm: 0 4px 14px rgba(38, 62, 37, 0.07);
+  --shadow-md: 0 16px 40px rgba(38, 62, 37, 0.1);
+  --shadow-lg: 0 30px 70px rgba(38, 62, 37, 0.14);
 
   --radius-xs: 8px;
   --radius-sm: 12px;
@@ -64,8 +64,8 @@ body {
   min-height: 100vh;
   overflow-x: clip;
   background:
-    radial-gradient(circle at 7% 4%, rgba(42, 157, 143, 0.09), transparent 28rem),
-    radial-gradient(circle at 96% 12%, rgba(233, 138, 71, 0.09), transparent 26rem),
+    radial-gradient(circle at 7% 4%, rgba(37, 140, 141, 0.09), transparent 28rem),
+    radial-gradient(circle at 96% 12%, rgba(194, 145, 80, 0.09), transparent 26rem),
     var(--color-cream);
   color: var(--color-navy);
   font-family: var(--font-body);
@@ -145,11 +145,11 @@ button:disabled {
 }
 
 ::selection {
-  background: rgba(233, 138, 71, 0.32);
+  background: rgba(194, 145, 80, 0.32);
 }
 
 :focus-visible {
-  outline: 3px solid rgba(42, 157, 143, 0.55);
+  outline: 3px solid rgba(37, 140, 141, 0.55);
   outline-offset: 2px;
 }
 
@@ -263,13 +263,13 @@ button:disabled {
   background: var(--color-navy);
   border-color: var(--color-navy);
   color: var(--color-paper);
-  box-shadow: 0 10px 24px rgba(23, 50, 77, 0.2);
+  box-shadow: 0 10px 24px rgba(38, 62, 37, 0.2);
 }
 
 .button--primary:hover {
-  background: #224766;
-  border-color: #224766;
-  box-shadow: 0 13px 30px rgba(23, 50, 77, 0.24);
+  background: #354D32;
+  border-color: #354D32;
+  box-shadow: 0 13px 30px rgba(38, 62, 37, 0.24);
 }
 
 .button--secondary {
@@ -290,7 +290,7 @@ button:disabled {
 }
 
 .button--ghost:hover {
-  background: rgba(23, 50, 77, 0.06);
+  background: rgba(38, 62, 37, 0.06);
 }
 
 .button--small {
@@ -360,7 +360,7 @@ button:disabled {
 }
 
 .icon-button--subtle:hover {
-  background: rgba(23, 50, 77, 0.07);
+  background: rgba(38, 62, 37, 0.07);
 }
 
 .icon-button--labelled {
@@ -394,14 +394,14 @@ button:disabled {
 }
 
 .chip--mode {
-  border-color: rgba(42, 157, 143, 0.25);
+  border-color: rgba(37, 140, 141, 0.25);
   background: var(--color-teal-soft);
   color: var(--color-teal-dark);
 }
 
 .chip--soft {
   border-color: transparent;
-  background: rgba(23, 50, 77, 0.055);
+  background: rgba(38, 62, 37, 0.055);
   color: var(--color-muted);
 }
 
@@ -488,7 +488,7 @@ button:disabled {
   height: 8px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(23, 50, 77, 0.09);
+  background: rgba(38, 62, 37, 0.09);
 }
 
 .progress-bar > span {
@@ -516,14 +516,14 @@ button:disabled {
   padding: 5px 10px;
   border: 1px solid var(--color-line);
   border-radius: 999px;
-  background: rgba(23, 50, 77, 0.04);
+  background: rgba(38, 62, 37, 0.04);
   color: var(--color-navy-soft);
   font-size: 0.74rem;
   font-weight: 700;
 }
 
 .info-chip--teal {
-  border-color: rgba(42, 157, 143, 0.22);
+  border-color: rgba(37, 140, 141, 0.22);
   background: var(--color-teal-soft);
   color: var(--color-teal-dark);
 }
@@ -588,7 +588,7 @@ button:disabled {
   display: inline-block;
   width: 20px;
   height: 20px;
-  border: 2.5px solid rgba(23, 50, 77, 0.14);
+  border: 2.5px solid rgba(38, 62, 37, 0.14);
   border-top-color: var(--color-teal);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;

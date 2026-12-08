@@ -63,7 +63,7 @@
 
 .atlas-search__input:focus-within {
   border-color: var(--color-teal);
-  box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.13);
+  box-shadow: 0 0 0 3px rgba(37, 140, 141, 0.13);
 }
 
 .atlas-search__input > span {
@@ -182,7 +182,7 @@
   overflow-y: auto;
   padding: 6px;
   scrollbar-width: thin;
-  scrollbar-color: rgba(23, 50, 77, 0.2) transparent;
+  scrollbar-color: rgba(38, 62, 37, 0.2) transparent;
 }
 
 .province-list__item {
@@ -200,11 +200,11 @@
 }
 
 .province-list__item:hover {
-  background: rgba(23, 50, 77, 0.045);
+  background: rgba(38, 62, 37, 0.045);
 }
 
 .province-list__item.is-active {
-  border-color: rgba(233, 138, 71, 0.35);
+  border-color: rgba(194, 145, 80, 0.35);
   background: var(--color-orange-soft);
 }
 
@@ -216,7 +216,7 @@
   height: 25px;
   border-radius: 6px;
   flex: none;
-  background: rgba(23, 50, 77, 0.065);
+  background: rgba(38, 62, 37, 0.065);
   color: var(--color-navy-soft);
   font-size: 0.61rem;
   font-weight: 900;
@@ -360,7 +360,7 @@
 .atlas-welcome-facts span {
   padding: 4px 9px;
   border-radius: 999px;
-  background: rgba(23, 50, 77, 0.055);
+  background: rgba(38, 62, 37, 0.055);
   color: var(--color-navy-soft);
   font-size: 0.65rem;
   font-weight: 800;
@@ -422,9 +422,9 @@
 
 .atlas-detail__grid article {
   padding: 13px;
-  border: 1px solid rgba(23, 50, 77, 0.08);
+  border: 1px solid rgba(38, 62, 37, 0.08);
   border-radius: 11px;
-  background: rgba(23, 50, 77, 0.018);
+  background: rgba(38, 62, 37, 0.018);
 }
 
 .atlas-detail__grid h3 {
@@ -485,7 +485,7 @@
 }
 
 .concept-card[open] {
-  border-color: rgba(42, 157, 143, 0.35);
+  border-color: rgba(37, 140, 141, 0.35);
   box-shadow: var(--shadow-sm);
 }
 
@@ -573,8 +573,8 @@
   border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(circle at 88% 12%, rgba(233, 138, 71, 0.13), transparent 20rem),
-    radial-gradient(circle at 8% 92%, rgba(42, 157, 143, 0.12), transparent 24rem),
+    radial-gradient(circle at 88% 12%, rgba(194, 145, 80, 0.13), transparent 20rem),
+    radial-gradient(circle at 8% 92%, rgba(37, 140, 141, 0.12), transparent 24rem),
     var(--color-paper);
   box-shadow: var(--shadow-sm);
 }
@@ -594,7 +594,7 @@
   border-radius: 50%;
   flex: none;
   background: var(--color-teal-soft);
-  box-shadow: inset 0 0 0 1px rgba(42, 157, 143, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(37, 140, 141, 0.2);
   font-size: 2rem;
 }
 
@@ -741,7 +741,7 @@
   padding: 20px 24px;
   border-radius: var(--radius-md);
   background:
-    radial-gradient(circle at 92% 20%, rgba(233, 138, 71, 0.2), transparent 16rem),
+    radial-gradient(circle at 92% 20%, rgba(194, 145, 80, 0.2), transparent 16rem),
     var(--color-navy);
   color: var(--color-paper);
   box-shadow: var(--shadow-md);
@@ -866,7 +866,7 @@
 }
 
 .region-progress:hover {
-  background: rgba(23, 50, 77, 0.04);
+  background: rgba(38, 62, 37, 0.04);
 }
 
 .region-progress__dot {
@@ -991,7 +991,7 @@
 }
 
 .province-performance-list li:hover {
-  background: rgba(23, 50, 77, 0.035);
+  background: rgba(38, 62, 37, 0.035);
 }
 
 .province-performance-list li > div {
@@ -1032,9 +1032,9 @@
   align-items: center;
   gap: 8px;
   padding: 8px 9px;
-  border: 1px solid rgba(23, 50, 77, 0.07);
+  border: 1px solid rgba(38, 62, 37, 0.07);
   border-radius: 9px;
-  background: rgba(23, 50, 77, 0.02);
+  background: rgba(38, 62, 37, 0.02);
 }
 
 .confusion-list__icon {
@@ -1075,7 +1075,7 @@
   height: 6px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(23, 50, 77, 0.09);
+  background: rgba(38, 62, 37, 0.09);
 }
 
 .badge-progress span {
@@ -1098,7 +1098,7 @@
   padding: 11px;
   border: 1px solid var(--color-line);
   border-radius: 11px;
-  background: rgba(23, 50, 77, 0.02);
+  background: rgba(38, 62, 37, 0.02);
 }
 
 .badge-card.is-earned {
@@ -1108,7 +1108,7 @@
 
 .badge-card.is-locked {
   border-style: dashed;
-  background: rgba(23, 50, 77, 0.015);
+  background: rgba(38, 62, 37, 0.015);
 }
 
 .badge-card__icon {
@@ -1124,7 +1124,7 @@
 }
 
 .badge-card.is-locked .badge-card__icon {
-  background: rgba(23, 50, 77, 0.06);
+  background: rgba(38, 62, 37, 0.06);
   font-size: 0.78rem;
 }
 
@@ -1170,7 +1170,7 @@
 
 .attempt-table__head {
   border-bottom: 1px solid var(--color-line);
-  background: rgba(23, 50, 77, 0.035);
+  background: rgba(38, 62, 37, 0.035);
   color: var(--color-muted);
   font-size: 0.59rem;
   font-weight: 900;
@@ -1179,7 +1179,7 @@
 }
 
 .attempt-row {
-  border-bottom: 1px solid rgba(23, 50, 77, 0.06);
+  border-bottom: 1px solid rgba(38, 62, 37, 0.06);
   font-size: 0.73rem;
 }
 

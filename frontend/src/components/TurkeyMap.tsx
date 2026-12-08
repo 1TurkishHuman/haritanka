@@ -32,6 +32,8 @@ interface MapView {
 interface TurkeyMapProps {
   layer: MapLayer;
   showLabels: boolean;
+  hideBaseLabels?: boolean;
+  showRegionAndSeaLabels?: boolean;
   onLayerChange?: (layer: MapLayer) => void;
   onLabelsChange?: (show: boolean) => void;
   onProvinceClick?: (plateCode: number) => void;
@@ -91,6 +93,8 @@ function provinceFill(plateCode: number, region: RegionKey, layer: MapLayer, sta
 export function TurkeyMap({
   layer,
   showLabels,
+  hideBaseLabels = false,
+  showRegionAndSeaLabels = false,
   onLayerChange,
   onLabelsChange,
   onProvinceClick,
@@ -404,13 +408,13 @@ export function TurkeyMap({
                     }}
                     onDrop={(event) => handleDrop(event, province.plateCode)}
                   >
-                    {layer !== 'blank' ? <title>{province.name}</title> : null}
+                    {!hideBaseLabels && layer !== 'blank' ? <title>{province.name}</title> : null}
                   </path>
                 );
               })}
             </g>
 
-            {layer === 'region' && view.zoom < 1.9
+            {layer === 'region' && (showRegionAndSeaLabels || (!hideBaseLabels && view.zoom < 1.9))
               ? (Object.keys(REGION_LABEL_POSITIONS) as RegionKey[]).map((key) => {
                   const position = REGION_LABEL_POSITIONS[key];
                   return (
@@ -445,7 +449,7 @@ export function TurkeyMap({
                 ))
               : null}
 
-            {SEA_LABELS.map((sea) => (
+            {(!hideBaseLabels || showRegionAndSeaLabels) && SEA_LABELS.map((sea) => (
               <text
                 key={sea.text}
                 x={sea.x}
@@ -459,7 +463,7 @@ export function TurkeyMap({
               </text>
             ))}
 
-            {NEIGHBOUR_LABELS.map((country) => (
+            {!hideBaseLabels && NEIGHBOUR_LABELS.map((country) => (
               <text
                 key={country.text}
                 x={country.x}

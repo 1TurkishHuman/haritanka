@@ -31,8 +31,7 @@ export function HomePage() {
             ipuçlarıyla <span className="highlight highlight--orange">öğren</span>.
           </h1>
           <p className="hero__lead">
-            81 ili tıkla-bul ve sürükle-bırak oyunlarıyla tanı. Pusula AI; bölge, yön, komşuluk ve
-            ekonomi ipuçları verir, cevabı asla söylemez. Doğru cevabı harita sen bulursun.
+            81 ili tıkla-bul ve sürükle-bırak oyunlarıyla tanı. Öğrenme geçmişine göre yeni görevler keşfet, zorlandığında kademeli ipuçlarından yararlan.
           </p>
 
           {learner ? (
@@ -85,20 +84,19 @@ export function HomePage() {
             <div className="hero-map-card__topbar">
               <span className="status-dot" />
               <span>Keşif haritası açık</span>
-              <span className="hero-map-card__badge">Pusula AI</span>
+              <span className="hero-map-card__badge">Rehber Anka</span>
             </div>
             <MiniTurkeyMap className="hero-map" />
             <div className="hero-map-card__caption">
               <span aria-hidden="true">💡</span>
-              “Mermer ocakları, termal kaynaklar ve et ürünleriyle ünlü; denize kıyısı olmayan
-              bir İç Batı Anadolu ili…”
+              Afyonkarahisar ilini bul!
             </div>
           </div>
           <div className="floating-card floating-card--hint">
             <span aria-hidden="true">🛡️</span>
             <div>
-              <strong>Hedef gizli</strong>
-              <small>AI cevabı söylemez</small>
+              <strong>Kademeli ipucu</strong>
+              <small>Zorlandığında yardım al</small>
             </div>
           </div>
           <div className="floating-card floating-card--xp">
@@ -130,8 +128,8 @@ export function HomePage() {
             <span className="step-card__icon" aria-hidden="true">
               🔎
             </span>
-            <h3>İpucunu incele</h3>
-            <p>Bölge, yön, komşuluk, yükselti veya ekonomi ipucu gelir. Cevap adı gizlidir.</p>
+            <h3>Görevini keşfet</h3>
+            <p>İstenen ili öğren ve önce kendi bilginle haritada bulmaya çalış.</p>
           </article>
           <article className="step-card">
             <span className="step-card__number">2</span>
@@ -139,15 +137,15 @@ export function HomePage() {
               🗺️
             </span>
             <h3>Haritada işaretle</h3>
-            <p>Yakınlaştır, katman değiştir ve sınırları karşılaştır. Yanlışta yön ve mesafe geri bildirimi al.</p>
+            <p>Dilsiz haritayı yakınlaştır ve il sınırlarını karşılaştır. Yanlışta yön ve mesafe geri bildirimi al.</p>
           </article>
           <article className="step-card">
             <span className="step-card__number">3</span>
             <span className="step-card__icon" aria-hidden="true">
               🧭
             </span>
-            <h3>Pusula AI’dan yardım al</h3>
-            <p>Takıldığında doğrulanmış kaynaklardan ipucu iste. Cevap doğrulamasını her zaman oyun motoru yapar.</p>
+            <h3>Rehber Anka’nden yardım al</h3>
+            <p>Takıldığında kademeli ipucu iste. Cevap doğrulamasını her zaman oyun motoru yapar.</p>
           </article>
         </div>
       </section>
@@ -216,17 +214,15 @@ export function HomePage() {
       <section className="trust-band" aria-labelledby="guven-baslik">
         <div className="trust-band__copy">
           <p className="eyebrow">Güvenli ve ölçülebilir</p>
-          <h2 id="guven-baslik">Yapay zekâ rehberlik eder; notu oyun motoru verir.</h2>
+          <h2 id="guven-baslik">Öğrenme geçmişin yeni görevlerini şekillendirir.</h2>
           <p>
-            Cevabın doğruluğu SVG il kimliği, plaka kodu, komşuluk grafiği ve koordinat mesafesiyle
-            yüzde yüz deterministik hesaplanır. Dil modeli yalnızca doğrulanmış bilgi kartlarından
-            ipucu üretir. Doğru cevaptan önce hedef ilin adı asla açıklanmaz.
+            Oyun motoru cevaplarını değerlendirir. Bayesian Knowledge Tracing ile il bazında bilgi olasılığı tahmin edilir. Demo sürümünde ipuçları yerel kurallarla üretilir; dil modeli bağlantısı geliştirme aşamasındadır.
           </p>
           <div className="trust-pills">
             <span className="trust-pill">✓ Deterministik doğrulama</span>
             <span className="trust-pill">✓ 81 il · 243 bilgi kartı</span>
-            <span className="trust-pill">✓ Hedef adı gizli</span>
-            <span className="trust-pill">✓ Reklamsız, sınıf odaklı</span>
+            <span className="trust-pill">✓ Kademeli ipuçları</span>
+            <span className="trust-pill">✓ Keşif odaklı</span>
           </div>
         </div>
         <div className="trust-band__diagram" aria-hidden="true">
@@ -242,7 +238,7 @@ export function HomePage() {
           <div className="diagram-arrow">← doğrulanmış geri bildirim</div>
           <div className="diagram-node diagram-node--ai">
             <span>🧭</span>
-            <strong>Pusula AI</strong>
+            <strong>Rehber Anka</strong>
           </div>
         </div>
       </section>

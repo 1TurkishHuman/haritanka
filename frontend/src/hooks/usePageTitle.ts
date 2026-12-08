@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const BASE_TITLE = 'Harita Pusulası';
+const BASE_TITLE = 'Haritanka';
 
 export function usePageTitle(title?: string) {
   useEffect(() => {

@@ -10,7 +10,7 @@
   padding: 20px;
   overflow-y: auto;
   isolation: isolate;
-  background: #17324d;
+  background: #263E25;
 }
 
 .modal-backdrop::before {
@@ -87,8 +87,8 @@
   padding: 38px 34px;
   overflow: hidden;
   background:
-    radial-gradient(circle at 80% 10%, rgba(233, 138, 71, 0.25), transparent 16rem),
-    radial-gradient(circle at 10% 90%, rgba(42, 157, 143, 0.28), transparent 18rem),
+    radial-gradient(circle at 80% 10%, rgba(194, 145, 80, 0.25), transparent 16rem),
+    radial-gradient(circle at 10% 90%, rgba(37, 140, 141, 0.28), transparent 18rem),
     var(--color-navy);
   color: var(--color-paper);
 }
@@ -164,7 +164,7 @@
 }
 
 .grade-option:hover {
-  border-color: rgba(42, 157, 143, 0.4);
+  border-color: rgba(37, 140, 141, 0.4);
 }
 
 .grade-option.is-selected {
@@ -215,13 +215,13 @@
 
 .avatar-option:hover {
   transform: translateY(-2px);
-  border-color: rgba(42, 157, 143, 0.4);
+  border-color: rgba(37, 140, 141, 0.4);
 }
 
 .avatar-option.is-selected {
   border-color: var(--color-orange);
   background: var(--color-orange-soft);
-  box-shadow: 0 0 0 3px rgba(233, 138, 71, 0.15);
+  box-shadow: 0 0 0 3px rgba(194, 145, 80, 0.15);
 }
 
 .form-error {

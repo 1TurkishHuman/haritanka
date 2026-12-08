@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ApiError } from '../api/client';
 import { useLearner } from '../context/LearnerContext';
@@ -43,8 +43,12 @@ const KNOWLEDGE_LEVELS: {
 ];
 
 export function OnboardingDialog() {
-  const { onboardingOpen, closeOnboarding, login } = useLearner();
+  const { learner, onboardingOpen, closeOnboarding, login } = useLearner();
   const navigate = useNavigate();
+  const dismiss = useCallback(() => {
+    closeOnboarding();
+    if (!learner) navigate('/atlas', { replace: true });
+  }, [closeOnboarding, learner, navigate]);
   const titleId = useId();
   const descriptionId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -71,11 +75,11 @@ export function OnboardingDialog() {
   useEffect(() => {
     if (!onboardingOpen) return;
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape' && !submitting) closeOnboarding();
+      if (event.key === 'Escape' && !submitting) dismiss();
     }
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onboardingOpen, submitting, closeOnboarding]);
+  }, [onboardingOpen, submitting, dismiss]);
 
   useEffect(() => {
     if (!onboardingOpen) return;
@@ -102,7 +106,7 @@ export function OnboardingDialog() {
         display_name: cleaned, 
         knowledge_level: knowledgeLevel, 
         avatar });
-      navigate('/oyun');
+      navigate('/atlas', { replace: true });
     } catch (caught) {
       setError(
         caught instanceof ApiError
@@ -119,7 +123,7 @@ export function OnboardingDialog() {
       className="modal-backdrop"
       role="presentation"
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget && !submitting) closeOnboarding();
+        if (event.target === event.currentTarget && !submitting) dismiss();
       }}
     >
       <section
@@ -132,7 +136,7 @@ export function OnboardingDialog() {
         <button
           type="button"
           className="icon-button onboarding__close"
-          onClick={closeOnboarding}
+          onClick={dismiss}
           disabled={submitting}
           aria-label="Profil penceresini kapat"
         >
@@ -234,10 +238,10 @@ export function OnboardingDialog() {
             <button
               type="button"
               className="button button--ghost button--wide"
-              onClick={closeOnboarding}
+              onClick={dismiss}
               disabled={submitting}
             >
-              Önce haritayı inceleyeyim
+              Misafir olarak Atlası aç
             </button>
           </div>
 

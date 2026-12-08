@@ -173,9 +173,9 @@ export function GameFeedback({
 
       <div className="feedback-card__actions">
         <button type="button" className="button button--primary" onClick={onAskHint}>
-          <span aria-hidden="true">🧭</span> Pusula AI’dan ipucu al
+          <span aria-hidden="true">🧭</span> Rehber Anka’nden ipucu al
         </button>
-        <span className="feedback-card__hint">Hedef ilin adı doğru cevaba kadar gizli kalır.</span>
+        <span className="feedback-card__hint">Zorlandığında yeni bir ipucu isteyebilirsin.</span>
       </div>
 
       <BadgeToast badges={result.new_badges} />

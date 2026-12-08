@@ -1,12 +1,9 @@
 from __future__ import annotations
-
-import hashlib
-import math
+from functools import lru_cache
+from sentence_transformers import SentenceTransformer
 import re
 import unicodedata
 from collections import Counter
-
-from ..config import settings
 
 _WORD_RE = re.compile(r"[a-z0-9]+")
 _TRANSLATION = str.maketrans(
@@ -62,48 +59,32 @@ def extract_keywords(value: str, extra: list[str] | None = None, limit: int = 36
     return [word for word, _ in ordered[:limit]]
 
 
-def _features(value: str) -> Counter[str]:
-    tokens = tokenize(value)
-    features: Counter[str] = Counter()
-    for token in tokens:
-        features[f"w:{token}"] += 1.0
-    for first, second in zip(tokens, tokens[1:]):
-        features[f"b:{first}_{second}"] += 0.35
-    for token in tokens:
-        padded = f"^{token}$"
-        for index in range(max(1, len(padded) - 2)):
-            features[f"c:{padded[index:index + 3]}"] += 0.15
-    if not features and value:
-        # Çok kısa sorularda da sıfır vektör üretme.
-        features[f"raw:{normalize_text(value)[:80]}"] = 1.0
-    return features
+@lru_cache(maxsize=1)
+def get_embedding_model():
+    return SentenceTransformer(
+        "intfloat/multilingual-e5-small",
+        device="cpu"
+    )
 
 
-def _bucket_and_sign(feature: str) -> tuple[int, float]:
-    digest = hashlib.blake2b(feature.encode("utf-8"), digest_size=8, person=b"harita").digest()
-    number = int.from_bytes(digest, "big")
-    bucket = number % settings.embedding_dim
-    sign = 1.0 if (number >> 9) & 1 else -1.0
-    return bucket, sign
+def embed_texts(values: list[str], text_type: str = "passage") -> list[list[float]]:
+    """E5 metinlerini doğru önekle, CPU için küçük gruplar halinde kodlar."""
+    if text_type not in {"query", "passage"}:
+        raise ValueError("text_type query veya passage olmalıdır")
+    if not values:
+        return []
+    embeddings = get_embedding_model().encode(
+        [f"{text_type}: {value}" for value in values],
+        batch_size=16,
+        normalize_embeddings=True,
+        convert_to_numpy=True,
+        show_progress_bar=False,
+    )
+    return embeddings.tolist()
 
 
-def embed_text(value: str) -> list[float]:
-    """
-    Dış servis gerektirmeyen, deterministik 384 boyutlu yerel embedding.
-
-    Normalizasyon sonrası kelime, ikili kelime ve karakter üçlüleri hashing
-    tekniğiyle sabit boyutlu bir vektöre yerleştirilir. pgvector açıksa bu
-    vektör veritabanında saklanır; kapalıysa JSON alanından kosinüs
-    benzerliği ile yararlanılır.
-    """
-    vector = [0.0] * settings.embedding_dim
-    for feature, weight in _features(value).items():
-        bucket, sign = _bucket_and_sign(feature)
-        vector[bucket] += sign * weight
-    norm = math.sqrt(sum(component * component for component in vector))
-    if norm == 0:
-        return vector
-    return [round(component / norm, 7) for component in vector]
+def embed_text(value: str, text_type: str = "passage") -> list[float]:
+    return embed_texts([value], text_type=text_type)[0]
 
 
 def cosine_similarity(left: list[float] | None, right: list[float] | None) -> float:

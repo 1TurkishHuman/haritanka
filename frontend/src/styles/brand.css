@@ -1,0 +1,9 @@
+/* Haritanka V1 — light navigation, original sheet artwork. */
+:root { --brand-topography: #8BA52F; --brand-earth: #78451F; }
+.brand__mark { object-fit: contain; }
+.brand__wordmark { display: block; width: 142px; height: auto; }
+.onboarding__logo { object-fit: contain; background: #F6F3EA; padding: 5px; border-radius: 12px; }
+.highlight--orange { color: #78451F; }
+.ai-composer__input:disabled { opacity: .8; }
+.ai-quick-actions .chip-button { background: #E3F1ED; color: #17686A; border-color: #258C8D; }
+@media (max-width: 600px) { .brand__wordmark { width: 116px; } }

@@ -4,7 +4,7 @@ import hashlib
 import random
 from collections import defaultdict
 from dataclasses import dataclass, field
-
+from .knowledge_tracing import get_province_mastery, P_INITIAL
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
@@ -230,9 +230,12 @@ def _candidate_score(
     confused_neighbours: set[int],
     focus_region: str,
     difficulty: int,
+    mastery: float = P_INITIAL,
 ) -> float:
     attempts, correct = stats
     score = 1.0
+    # bkt tabanli ogrenme ihtiyaci
+    score += (1.0 - mastery) * 3.0
     if attempts == 0:
         score += 1.75
     else:
@@ -314,6 +317,9 @@ def select_target(
         if target_province:
             confused_neighbours.update(neighbour.id for neighbour in target_province.neighbours)
 
+    mastery_by_province = get_province_mastery(
+        db, learner.id
+    )
     candidates = provinces
     if difficulty == 1:
         regional = [province for province in provinces if province.region == focus_region]
@@ -335,6 +341,9 @@ def select_target(
                     confused_neighbours,
                     focus_region,
                     difficulty,
+                    mastery=mastery_by_province.get(
+                        province.id, P_INITIAL
+                    ),
                 ),
             )
             for province in pool
@@ -343,11 +352,11 @@ def select_target(
     ranked_all = scored(candidates)
     ranked = [(p, s) for p, s in ranked_all if p.id not in exclude and p.id not in recent_correct_ids]
     if not ranked:
-        ranked = [(p, s) for p, s in ranked_all if p.id not in exclude_target_ids]
+        ranked = [(p, s) for p, s in ranked_all if p.id not in (exclude_target_ids or set())]
     if not ranked:
         ranked = ranked_all
     if len(ranked) > 1 and {p.id for p, _ in ranked}.issubset(recent_correct_ids):
-        ranked = [(p, s) for p, s in ranked_all if p.id not in exclude_target_ids] or ranked_all
+        ranked = [(p, s) for p, s in ranked_all if p.id not in (exclude_target_ids or set())] or ranked_all
     ranked.sort(key=lambda pair: (pair[1], pair[0].plate_code), reverse=True)
     # en zayıf 12 aday arasindan secim yap
     shortlist = ranked[: min(12, len(ranked))]

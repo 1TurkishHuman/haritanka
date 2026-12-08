@@ -54,11 +54,11 @@ def _bootstrap_database() -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    logger.info("Harita Pusulası API başlatılıyor (%s).", settings.environment)
+    logger.info("Haritanka API başlatılıyor (%s).", settings.environment)
     _bootstrap_database()
     yield
     engine.dispose()
-    logger.info("Harita Pusulası API kapatıldı.")
+    logger.info("Haritanka API kapatıldı.")
 
 
 app = FastAPI(
@@ -72,7 +72,7 @@ app = FastAPI(
     ),
     lifespan=lifespan,
     contact={
-        "name": "Harita Pusulası",
+        "name": "Haritanka",
         "url": "https://github.com/",
     },
     license_info={"name": "Eğitim amaçlı açık kaynak"},
@@ -140,7 +140,7 @@ def root() -> dict:
         "docs": "/docs",
         "health": f"{settings.api_v1_prefix}/health",
         "api": settings.api_v1_prefix,
-        "message": "Harita Pusulası hazır. Türkiye'yi keşfetmeye başla!",
+        "message": "Haritanka hazır. Türkiye'yi keşfetmeye başla!",
     }
 
 

@@ -15,7 +15,7 @@ class Settings(BaseSettings):
         case_sensitive=False,
     )
 
-    app_name: str = "Harita Pusulası API"
+    app_name: str = "Haritanka API"
     app_version: str = "1.0.0"
     environment: Literal["development", "test", "production"] = "development"
     debug: bool = False

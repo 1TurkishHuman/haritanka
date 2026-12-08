@@ -1,18 +1,29 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import {
   Link,
+  Navigate,
   Route,
   Routes,
   useLocation,
 } from 'react-router-dom';
 import { AppShell } from './components/AppShell';
 import { OnboardingDialog } from './components/OnboardingDialog';
-import { LearnerProvider } from './context/LearnerContext';
+import { LearnerProvider, useLearner } from './context/LearnerContext';
 import { usePageTitle } from './hooks/usePageTitle';
 import { AtlasPage } from './pages/AtlasPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { GamePage } from './pages/GamePage';
-import { HomePage } from './pages/HomePage';
+
+function InitialEntry() {
+  const { learner, loading, openOnboarding } = useLearner();
+  const initialized = useRef(false);
+  useEffect(() => {
+    if (loading || initialized.current) return;
+    initialized.current = true;
+    if (!learner) openOnboarding();
+  }, [loading, learner, openOnboarding]);
+  return null;
+}
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -35,14 +46,10 @@ function NotFoundPage() {
       <p className="eyebrow">Kaybolduk gibi görünüyor</p>
       <h1>Bu patika haritada yok.</h1>
       <p>
-        Aradığın sayfa taşınmış veya hiç var olmamış olabilir. Keşfe ana sayfadan ya da
-        atlas üzerinden devam edebilirsin.
+        Aradığın sayfa taşınmış veya hiç var olmamış olabilir. Keşfe atlas üzerinden devam edebilirsin.
       </p>
       <div className="not-found__actions">
-        <Link to="/" className="button button--primary">
-          Ana sayfaya dön
-        </Link>
-        <Link to="/atlas" className="button button--secondary">
+        <Link to="/atlas" className="button button--primary">
           Atlası aç
         </Link>
       </div>
@@ -54,9 +61,10 @@ export function App() {
   return (
     <LearnerProvider>
       <ScrollToTop />
+      <InitialEntry />
       <Routes>
         <Route element={<AppShell />}>
-          <Route index element={<HomePage />} />
+          <Route index element={<Navigate to="/atlas" replace />} />
           <Route path="oyun" element={<GamePage />} />
           <Route path="atlas" element={<AtlasPage />} />
           <Route path="ilerleme" element={<DashboardPage />} />

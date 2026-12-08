@@ -12,8 +12,8 @@
   position: sticky;
   top: 0;
   z-index: 80;
-  border-bottom: 1px solid rgba(23, 50, 77, 0.08);
-  background: rgba(246, 241, 230, 0.86);
+  border-bottom: 1px solid rgba(38, 62, 37, 0.08);
+  background: rgba(246, 243, 234, 0.86);
   backdrop-filter: blur(16px);
 }
 
@@ -89,7 +89,7 @@
 }
 
 .primary-nav__link:hover {
-  background: rgba(23, 50, 77, 0.05);
+  background: rgba(38, 62, 37, 0.05);
   color: var(--color-navy);
 }
 
@@ -189,7 +189,7 @@
 }
 
 .profile-menu[open] .profile-chip {
-  border-color: rgba(42, 157, 143, 0.4);
+  border-color: rgba(37, 140, 141, 0.4);
 }
 
 .profile-menu__panel {
@@ -223,7 +223,7 @@
   gap: 6px;
   padding: 9px 10px;
   border-radius: 8px;
-  background: rgba(233, 138, 71, 0.1);
+  background: rgba(194, 145, 80, 0.1);
   color: var(--color-orange-dark);
   font-size: 0.78rem;
   font-weight: 800;
@@ -252,7 +252,7 @@
 }
 
 .profile-menu__item:hover {
-  background: rgba(23, 50, 77, 0.055);
+  background: rgba(38, 62, 37, 0.055);
 }
 
 .profile-menu__item--danger {

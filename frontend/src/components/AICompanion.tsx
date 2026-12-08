@@ -31,9 +31,9 @@ function greeting(task: GameTask | null, completed: boolean): string {
     return 'Görevi tamamladın! İstersen doğru cevabın nedenini, komşularını veya ekonomik önemini açıklayayım.';
   }
   if (task.mode === 'drag_drop') {
-    return `“${task.piece?.name ?? 'İl'}” kartının yerini mi arıyorsun? Bölge, komşuluk ve kıyı ipuçlarıyla yönlendirebilirim. Cevabı doğrudan söylemem.`;
+    return `“${task.piece?.name ?? 'İl'}” kartının yerini mi arıyorsun? Bölge, komşuluk ve kıyı ipuçlarıyla yönlendirebilirim. Konumu birlikte adım adım daraltalım.`;
   }
-  return 'Takıldığın yerde buradayım. Bölge, yön, komşuluk veya ekonomi ipucu isteyebilirsin. Hedef ilin adını söylemem.';
+  return 'Takıldığın yerde buradayım. Bölge, yön, komşuluk veya ekonomi ipucu isteyebilirsin. Önce bölge, sonra komşuluk ve yön ipuçlarıyla ilerleyelim.';
 }
 
 function makeId(): string {
@@ -122,7 +122,7 @@ export function AICompanion({
       const message =
         caught instanceof ApiError
           ? caught.detail
-          : 'Pusula AI şu anda yanıt veremedi. Yeniden deneyebilirsin.';
+          : 'Rehber Anka şu anda yanıt veremedi. Yeniden deneyebilirsin.';
       setError(message);
       setMessages((current) => [
         ...current,
@@ -147,16 +147,8 @@ export function AICompanion({
   }
 
   const quickActions = completed
-    ? [
-        { label: 'Cevabı açıkla', intent: 'explain' as const, prompt: 'Doğru cevabı ve nedenini açıklar mısın?' },
-        { label: 'Komşuları özetle', intent: 'question' as const, prompt: 'Bu ilin komşularını ve yönlerini özetler misin?' },
-      ]
-    : [
-        { label: 'İpucu ver', intent: 'hint' as const, prompt: '' },
-        { label: 'Komşuluk ipucu', intent: 'question' as const, prompt: 'Bana bir komşuluk ve yön ipucu ver.' },
-        { label: 'Ekonomi ipucu', intent: 'question' as const, prompt: 'Ekonomik ipucunu biraz daha açar mısın?' },
-        { label: 'Harita okuma', intent: 'question' as const, prompt: 'Haritada hangi katmana ve yöne bakmalıyım?' },
-      ];
+    ? [{ label: 'İli keşfet', intent: 'explain' as const, prompt: 'İli tanıtır mısın?' }]
+    : [{ label: 'Yeni ipucu al', intent: 'hint' as const, prompt: '' }];
 
   return (
     <section className="ai-panel" aria-labelledby="ai-panel-title">
@@ -166,11 +158,11 @@ export function AICompanion({
           <span className="ai-avatar__spark">✦</span>
         </div>
         <div>
-          <h2 id="ai-panel-title">Pusula AI</h2>
-          <p>Doğrulanmış coğrafya kartlarından ipucu verir.</p>
+          <h2 id="ai-panel-title">Rehber Anka</h2>
+          <p>Demo · Yerel, kademeli ipuçları</p>
         </div>
-        <span className="ai-shield" title="Hedef ilin adı doğru cevaptan önce gizlenir">
-          <span aria-hidden="true">🛡️</span> {completed ? 'Cevap açıldı' : 'Gizli hedef'}
+        <span className="ai-shield" title="Görevin tamamlanma durumu">
+          <span aria-hidden="true">🛡️</span> {completed ? 'Tamamlandı' : 'Keşif sürüyor'}
         </span>
       </header>
 
@@ -190,7 +182,7 @@ export function AICompanion({
               {message.sources && message.sources.length > 0 ? (
                 <details className="ai-sources">
                   <summary>
-                    <span aria-hidden="true">📚</span> {message.sources.length} doğrulanmış kaynak
+                    <span aria-hidden="true">📚</span> {message.sources.length} bilgi kartı
                   </summary>
                   <ul>
                     {message.sources.map((source, index) => (
@@ -213,11 +205,11 @@ export function AICompanion({
                 <p className="ai-message__meta">
                   {message.provider === 'openai-compatible' ? (
                     <>
-                      <span aria-hidden="true">✨</span> Dil modeli · {message.model ?? 'Pusula AI'}
+                      <span aria-hidden="true">✨</span> Dil modeli · {message.model ?? 'Rehber Anka'}
                     </>
                   ) : (
                     <>
-                      <span aria-hidden="true">📖</span> Yerel RAG · deterministik yanıt
+                      <span aria-hidden="true">📖</span> Yerel kural tabanlı yanıt
                     </>
                   )}
                   {typeof message.latencyMs === 'number' ? ` · ${message.latencyMs} ms` : ''}
@@ -233,7 +225,7 @@ export function AICompanion({
             <span className="ai-message__badge" aria-hidden="true">
               🧭
             </span>
-            <div className="ai-typing" aria-label="Pusula AI yanıt hazırlıyor">
+            <div className="ai-typing" aria-label="Rehber Anka yanıt hazırlıyor">
               <span />
               <span />
               <span />
@@ -258,21 +250,21 @@ export function AICompanion({
 
       <form className="ai-composer" onSubmit={handleSubmit}>
         <label htmlFor={inputId} className="sr-only">
-          Pusula AI'ya soru yaz
+          Rehber Anka’ne soru yaz
         </label>
         <input
           id={inputId}
           className="input ai-composer__input"
           value={question}
           onChange={(event) => setQuestion(event.target.value)}
-          placeholder={task ? 'Örn. Hangi yöne bakmalıyım?' : 'Önce bir görev aç…'}
+          placeholder="Serbest soru özelliği yakında"
           maxLength={500}
-          disabled={!task || loading}
+          disabled
         />
         <button
           type="submit"
           className="icon-button ai-composer__send"
-          disabled={!task || loading || !question.trim()}
+          disabled
           aria-label="Soruyu gönder"
         >
           ➤
@@ -285,8 +277,7 @@ export function AICompanion({
         </p>
       ) : (
         <p className="ai-panel__footer">
-          <span aria-hidden="true">🔒</span> Cevap doğrulaması oyun motorunda yapılır; AI yalnızca
-          yönlendirir.
+          <span aria-hidden="true">🔒</span> Cevap doğrulaması oyun motorunda yapılır. Dil modeli bağlantısı henüz etkin değil.
         </p>
       )}
     </section>
